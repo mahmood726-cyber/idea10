@@ -13,6 +13,8 @@ Do not rely on the coverage results or method recommendations in this README.
 - What can be checked in the history: `results/summary_table.csv`, which the figures below come from, was produced by the first version of `dose_response_meta/two_stage.py`. That version pooled each spline coefficient separately and dropped the covariances between them. `FIXES_SUMMARY.md` records this as a critical error. The table was not regenerated after the code changed.
 - In the re-analysis, three-knot two-stage REML intervals covered the true curve 93-94% of the time for a linear curve but only 36-66% for a logarithmic curve.
 
+- Known and not fixed: the small-sample (HKSJ) intervals in `dose_response_meta/two_stage.py` take their scaling factor from the first spline coefficient only and apply it to the whole curve (found by reading the code; its effect on coverage has not been measured).
+
 The old text and result files are kept below and in `results/` as history.
 
 ## 📋 Overview
