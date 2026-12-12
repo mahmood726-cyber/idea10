@@ -6,6 +6,6 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 
 ## 09-dose-response
 - **Status:** REVISED, not gate-passed
-- **Done:** Simulation with 4-5 knots, one-stage comparator and real-data fit (round 3). This re-analysis did NOT reproduce the older "two-stage DL best coverage" finding in this repo README: that coverage came from implementation errors.
+- **Done:** Simulation with 4-5 knots, one-stage comparator and real-data fit (round 3). This re-analysis did NOT reproduce the older "two-stage DL best coverage" finding in this repo README: by that AI re-analysis (not independently confirmed), the coverage came from implementation errors.
 - **Open:** Round 3 needs independent review; human checks in HUMAN_STEPS.md (about 3 hours); authors. Per-replicate files are not included.
 
