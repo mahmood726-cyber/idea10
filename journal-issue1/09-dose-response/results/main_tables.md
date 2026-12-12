@@ -12,20 +12,20 @@ T2
 T3
 | Scenario | 3 doses, 4 knots: two-stage | 3 doses, 4 knots: one-stage | 5 doses, 4 knots: two-stage | 5 doses, 4 knots: one-stage | 5 doses, 5 knots: two-stage | 5 doses, 5 knots: one-stage |
 |---|---|---|---|---|---|---|
-| 1 Linear | 90 | 56 | 99 | 82 | 73 | 0 |
-| 2 Quadratic | 98 | 42 | 99 | 62 | 73 | 0 |
-| 3 Logarithmic | 94 | 30 | 100 | 20 | 79 | 0 |
+| 1 Linear | 90 | 56 | 100 | 82 | 66 | 0 |
+| 2 Quadratic | 98 | 42 | 100 | 62 | 82 | 0 |
+| 3 Logarithmic | 98 | 30 | 100 | 20 | 78 | 0 |
 | 4 Threshold | 92 | 56 | 98 | 54 | 78 | 0 |
-| 5 U-shaped | 95 | 52 | 97 | 54 | 80 | 0 |
-| 6 Kinked increasing | 97 | 40 | 99 | 54 | 86 | 0 |
-| 7 Quadratic, curved heterogeneity | 95 | 44 | 100 | 44 | 78 | 0 |
+| 5 U-shaped | 92 | 52 | 100 | 54 | 82 | 0 |
+| 6 Kinked increasing | 98 | 40 | 98 | 54 | 84 | 0 |
+| 7 Quadratic, curved heterogeneity | 94 | 44 | 100 | 44 | 78 | 0 |
 
 T4
 | Scenario | Fixed effect | MM | REML | REML + JR floored | One-stage, 4 knots (fitted %) |
 |---|---|---|---|---|---|
 | 1 Linear | 70.4 | 93.0 | 91.0 | 92.2 | 86.2 (64) |
 | 2 Quadratic | 42.8 | 87.4 | 89.4 | 91.2 | 88.3 (46) |
-| 3 Logarithmic | 17.4 | 46.0 | 51.0 | 59.4 | 64.4 (18) |
+| 3 Logarithmic | 17.4 | 46.0 | 51.0 | 59.4 | - (18) |
 | 4 Threshold | 32.0 | 75.8 | 77.0 | 80.6 | 87.4 (46) |
 | 5 U-shaped | 34.8 | 78.0 | 79.8 | 82.4 | 84.1 (44) |
 | 6 Kinked increasing | 23.6 | 57.0 | 57.0 | 59.4 | 92.9 (42) |

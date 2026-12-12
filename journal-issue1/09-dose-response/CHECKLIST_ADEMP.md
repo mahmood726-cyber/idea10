@@ -8,8 +8,8 @@
 | Estimands | yes | log RR of dose x against dose 0 for the average study, x = 10 to 100 |
 | Methods compared, software | yes | Methods: two-stage fixed, MM, REML, REML + Jackson-Riley (with and without floor), one-stage REML; R 4.6.0, mixmeta, dosresmeta |
 | Performance measures | yes | coverage, width, bias, RMSE, Monte Carlo SE; proportion fitted |
-| Number of replicates | yes | 500 (two-stage equal designs), 100 (one-stage comparison and unequal designs; 200 planned, see supplement S1) |
-| Justification of number of replicates | partly | Monte Carlo SE reported (at most 1.6 points for 500, about 4-5 points for 100 replicates); no precision target set in advance |
+| Number of replicates | yes | 500 (two-stage equal designs), 50, or 25 with 30 studies (one-stage comparison and unequal designs; 200 planned, see supplement S1) |
+| Justification of number of replicates | partly | Monte Carlo SE reported (at most 1.6 points for 500, up to about 10 points for 25 to 50 replicates); no precision target set in advance |
 | Monte Carlo standard errors | yes | tables and supplement |
 | Seeds and generator | yes | supplement S2; Mersenne-Twister, set.seed per replicate |
 | Non-convergence | yes | one-stage fitted proportion in Table 3; two-stage failures in supplement Table S5 |

@@ -36,12 +36,50 @@ rep = {
  "ALC_FIX": f"{ratio('alcohol_crc','two_fixed'):.2f} times", "COF_FIX": f"{ratio('coffee_mort','two_fixed'):.2f} times",
  "COF_MM": f"{ratio('coffee_mort','two_mm'):.2f} times", "COF_ONE": f"{ratio('coffee_mort','one_reml'):.2f} times as wide",
 }
-r3 = N["reml3_3_log"]; r6 = N["reml3_6_jshape"]; r1 = N["reml3_1_linear"]
+# referee additions (12 December 2026): every comparison below is computed, not typed
+ks = pd.read_csv(res / "knots_summary.csv"); ks["scenario"] = ks.scenario.astype(str)
+t3 = ks[(ks.design == 3) & (ks.knots == 3)].pivot_table(index=["scenario", "k"], columns="method", values="coverage") * 100
+sg = lambda a, b: f"{a:+.0f} to {b:+.0f}".replace("-", "−")
+jr = pd.concat([t3.two_reml_jr - t3.two_reml, t3.two_reml_jr_floor - t3.two_reml]); mm = t3.two_mm - t3.two_reml
+rep["JR_RANGE"] = sg(jr.min(), jr.max()); rep["MM_RANGE"] = sg(mm.min(), mm.max())
+raw = pd.concat([pd.read_csv(f) for f in sorted((res / "r3").glob("*.csv"))], ignore_index=True)
+raw["scenario"] = raw.scenario.astype(str); raw = raw[raw.rep <= np.where(raw.k == 30, 25, 50)]
+kr = pd.concat([pd.read_csv(f) for f in sorted((res / "knots").glob("*.csv"))], ignore_index=True)
+kr = kr[kr.method == "two_reml"].copy(); kr["scenario"] = kr.scenario.astype(str); kr["design"] = "A" + kr.design.astype(str)
+pm = kr.merge(raw[(raw.method == "one_reml") & raw.design.isin(["A3", "A5"])], on=["design", "scenario", "k", "rep", "knots"], suffixes=("_t", "_o"))
+pm = pm[pm.ok_t.astype(bool) & pm.ok_o.astype(bool)]
+assert len(pm) == N["paired_n"]
+rep["DIFF_COV"] = f"{100 * ((pm.cov_o - pm.cov_t).abs() > 1e-9).mean():.1f}% of them"
+rep["DIFF_WID"] = f"{100 * ((pm.wid_o / pm.wid_t - 1).abs() > .01).mean():.1f}%"
+B = raw[(raw.design == "B") & (raw.knots == 3) & raw.ok.astype(bool)]
+ub = B[B.method == "two_reml"].groupby(["scenario", "k"])["cov"].agg(["mean", "std", "count"])
+eq = ks[(ks.design == 3) & (ks.knots == 3) & (ks.method == "two_reml")].set_index(["scenario", "k"]).loc[ub.index]
+dif = 100 * (ub["mean"] - eq.coverage); se = 100 * np.sqrt(ub["std"] ** 2 / ub["count"] + eq.coverage_mcse ** 2)
+rep["U_LOWER"] = f"{int((dif < -2 * se).sum())}"; rep["U_HIGHER"] = f"{int((dif > 2 * se).sum())}"
+rep["U_RANGE"] = sg(dif.min(), dif.max())
+pv = B.pivot_table(index=["scenario", "k", "rep"], columns="method", values="cov")
+jf = (pv.two_reml_jr_floor - pv.two_reml).groupby(level=[0, 1]).agg(["mean", "std", "count"])
+rep["JRF_HIGHER"] = f"{int((jf['mean'] > 2 * jf['std'] / np.sqrt(jf['count'])).sum())} of 21"; rep["JRF_MAX"] = f"{100 * jf['mean'].max():.0f}"
+mc = lambda q: 100 * q.coverage_mcse.max()
+rep["U_MCSE"] = f"{np.ceil(mc(s[(s.design == 'B') & (s.k == 15) & (s.n_ok >= 10)])):.0f}"
+rep["ALL_MCSE"] = f"{np.ceil(mc(s[s.n_ok >= 10])):.0f}"
+def wd(ds, me, nk=3):
+    g = d[(d.dataset == ds) & (d.knots == nk)].pivot_table(index="dose", columns="method", values="w"); return g[me] / g["two_reml"]
+rep["ALC_FIX"] = f"{wd('alcohol_crc','two_fixed').mean():.2f} times"; rep["COF_FIX"] = f"{wd('coffee_mort','two_fixed').mean():.2f} times"
+rep["COF_ONE"] = f"{wd('coffee_mort','one_reml').mean():.2f} times"
+rep["COF_ONE_RANGE"] = f"{wd('coffee_mort','one_reml').min():.2f} to {wd('coffee_mort','one_reml').max():.2f}"
+al = d[(d.dataset == "alcohol_crc") & (d.method == "two_reml")].pivot_table(index="dose", columns="knots", values=["logrr", "w"])
+rep["ALC4_DIFF"] = f"{(al['logrr'][4] - al['logrr'][3]).abs().max():.2f}"
+rep["ALC4_MEAN"] = f"{100 * ((al['w'][4] / al['w'][3]).mean() - 1):.0f}%"; rep["ALC4_MAX"] = f"{(al['w'][4] / al['w'][3]).max():.1f}"
+r3 = N["reml3_3_log"]; r1 = N["reml3_1_linear"]
 lo4 = min(N["reml4_3doses"][k][0] for k in ("4_threshold", "5_ushape", "6_jshape")); hi4 = max(N["reml4_3doses"][k][1] for k in ("4_threshold", "5_ushape", "6_jshape"))
+q5 = ks[(ks.design == 5) & (ks.knots == 5) & (ks.method == "two_reml") & (ks.k == 30)]
+fail5 = 100 * (1 - q5.n_ok / q5.n_rep).mean()
 rep["ABSTRACT_RESULTS"] = (f"With three knots, REML intervals covered the true curve {r1[0]:.0f} to {r1[1]:.0f}% of the time for a linear curve but {r3[0]:.0f} to {r3[1]:.0f}% for a logarithmic curve. "
-  f"Four knots raised coverage for the threshold, U-shaped and kinked curves to {lo4:.0f} to {hi4:.0f}%, but not for the logarithmic curve ({N['reml4_3doses']['3_log'][0]:.0f} to {N['reml4_3doses']['3_log'][1]:.0f}%), and many data sets could not be fitted in two stages because studies had too few doses. "
-  f"A one-stage model gave the same intervals when it converged, but it converged in only about half of four-knot fits and almost never with five knots. Unequal dose layouts and precision lowered coverage further. "
-  f"In real data, interval width differed between methods by up to a factor of {1/ratio('coffee_mort','two_fixed'):.0f}.")
+  f"Four knots raised coverage for the threshold, U-shaped and kinked curves to {lo4:.0f} to {hi4:.0f}%, but not for the logarithmic curve ({N['reml4_3doses']['3_log'][0]:.0f} to {N['reml4_3doses']['3_log'][1]:.0f}%). "
+  f"With five knots and 30 studies, {fail5:.0f}% of data sets could not be fitted in two stages even with five doses per study. "
+  f"A one-stage model almost always gave the same intervals when it converged, but it converged in {four.min():.0f} to {four.max():.0f}% of data sets with four knots and at most {five.max():.0f}% with five. "
+  f"Unequal designs showed no consistent further loss of three-knot coverage. In two real data sets, fixed-effect intervals were {wd('coffee_mort','two_fixed').mean():.2f} and {wd('alcohol_crc','two_fixed').mean():.2f} times as wide as REML intervals.")
 refs = open(Path(__file__).parent / "refs_r3.txt", encoding="utf-8").read().strip()
 for k, v in rep.items(): tpl = tpl.replace(f"@@{k}@@", v)
 tpl = tpl.replace("@@REFS@@", refs)

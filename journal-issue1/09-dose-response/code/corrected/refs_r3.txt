@@ -12,4 +12,5 @@
 12. Jackson D, Riley RD. A refined method for multivariate meta-analysis and meta-regression. Statistics in Medicine. 2014;33(4):541-554. doi:10.1002/sim.5957. PMID: 23996351. Correction: doi:10.1002/sim.6150.
 13. Röver C, Knapp G, Friede T. Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies. BMC Medical Research Methodology. 2015;15(1):99. doi:10.1186/s12874-015-0091-1. PMID: 26573817.
 14. Viechtbauer W. Conducting Meta-Analyses in R with the metafor Package. Journal of Statistical Software. 2010;36(3). doi:10.18637/jss.v036.i03.
-15. Royston P, Altman DG. Regression Using Fractional Polynomials of Continuous Covariates: Parsimonious Parametric Modelling. Applied Statistics. 1994;43(3):429. doi:10.2307/2986270.
+15. Crippa A, Discacciati A, Larsson SC, Wolk A, Orsini N. Coffee Consumption and Mortality From All Causes, Cardiovascular Disease, and Cancer: A Dose-Response Meta-Analysis. American Journal of Epidemiology. 2014;180(8):763-775. doi:10.1093/aje/kwu194. PMID: 25156996.
+16. Royston P, Altman DG. Regression Using Fractional Polynomials of Continuous Covariates: Parsimonious Parametric Modelling. Applied Statistics. 1994;43(3):429. doi:10.2307/2986270.

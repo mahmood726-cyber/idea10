@@ -2,7 +2,9 @@
 
 ## S1. Pre-specification and plan
 
-The three-knot design (seven scenarios, k = 5, 10, 15, 30, five second-stage methods, 500 replicates, seeds 20261208 + 100000 j + r for cell j and replicate r) was fixed before it was run. The knot extension (four and five knots; five non-reference doses per study; seeds 20261209 + 100000 j + r; 500 replicates) was specified in writing, with a time stamp, on 9 December 2026, after the three-knot results were known and before any four- or five-knot result existed. The one-stage comparison, the unequal designs and the real-data analysis were specified in a plan file on 10 December 2026 (hashes of the plan and of the simulation script were recorded before the runs); they are post hoc with respect to all earlier results. The plan fixed 200 replicates per cell for the one-stage and unequal designs, k = 5, 15 and 30, and a rule for reducing replicates if the run was too slow. No setting was changed after results were seen. The plan, hashes, scripts and result files are in the repository (to be confirmed by the owner).
+The three-knot design (seven scenarios, k = 5, 10, 15, 30, five second-stage methods, 500 replicates, seeds 20261208 + 100000 j + r for cell j and replicate r) was fixed before it was run. The knot extension (four and five knots; five non-reference doses per study; seeds 20261209 + 100000 j + r; 500 replicates) was specified in writing, with a time stamp, on 9 December 2026, after the three-knot results were known and before any four- or five-knot result existed. The one-stage comparison, the unequal designs and the real-data analysis were specified in a plan file on 10 December 2026 (hashes of the plan and of the simulation script were recorded before the runs); they are post hoc with respect to all earlier results. The plan fixed 200 replicates per cell for the one-stage and unequal designs, k = 5, 15 and 30, and a rule for reducing replicates if the run was too slow. No setting of the data generation or estimators was changed after results were seen.
+
+**Deviations from the plan.** (1) Replicates. The rule allowed a reduction from 200 to 100 only if the run was projected to exceed 8 hours; the projection was about 5 hours, but the run was stopped for lack of computing time. A note written then stated that 100 replicates had been completed for all settings. A check of the result files on 12 December 2026 showed that replicates 1 to 50 exist for every setting with 5 or 15 studies, but that only replicates 1 to 25 exist for all settings with 30 studies (some of these also have replicates 26 to 50, 76 to 100 or 176 to 200). All tables, figures and text use replicates 1 to 50 for 5 and 15 studies and 1 to 25 for 30 studies. (2) A second pool of workers ran the same tasks in reverse order to save time. (3) Added after the runs: coverage is not tabulated when fewer than 10 data sets were fitted. The plan, hashes, scripts and result files are in the repository (to be confirmed by the owner).
 
 ## S2. Software, seeds and numerical checks
 
@@ -147,19 +149,19 @@ Failure rule. A data set was not fitted if any study's first-stage coefficients 
 
 ## S4. One-stage and two-stage REML on the equal designs
 
-**Table S7. Equal designs, all settings.** Coverage (%) of pointwise 95% CIs from two-stage and one-stage REML, first 200 replicates of each setting; one-stage fitted = percentage of data sets with a converged fit; both fitted (n) = data sets fitted by both; paired difference in coverage points (Monte Carlo SE) on those data sets; mean widths on the log RR scale. A dash means no data set was fitted.
+**Table S7. Equal designs, all settings.** Coverage (%) of pointwise 95% CIs from two-stage and one-stage REML, first 50 replicates of each setting, 25 with 30 studies (two-stage columns on the same replicates); a dash in a coverage or difference column means fewer than 10 data sets were fitted; one-stage fitted = percentage of data sets with a converged fit; both fitted (n) = data sets fitted by both; paired difference in coverage points (Monte Carlo SE) on those data sets; mean widths on the log RR scale. A dash means no data set was fitted.
 
 {{S_EQUAL}}
 
 ## S5. Unequal designs
 
-**Table S8. Unequal designs, all settings.** Coverage (%) of pointwise 95% CIs, 200 replicates per setting; each study has two to five non-reference doses and its own precision. Percentage fitted in parentheses where below 100.
+**Table S8. Unequal designs, all settings.** Coverage (%) of pointwise 95% CIs, 50 replicates per setting, 25 with 30 studies; a dash means fewer than 10 data sets were fitted; each study has two to five non-reference doses and its own precision. Percentage fitted in parentheses where below 100.
 
 {{T3_UNEQUAL}}
 
 ## S6. Real data: all methods
 
-The data sets are `alcohol_crc` and `coffee_mort`, distributed with the R package dosresmeta (GPL-2) and described in its documentation and in Crippa and Orsini 2016. Doses shown are the grid points nearest to the stated doses.
+The data sets are `alcohol_crc` and `coffee_mort`, distributed with the R package dosresmeta (GPL-2) and described in its documentation, which cites Orsini et al. 2012 (alcohol; doi:10.1093/aje/kwr265) and Crippa et al. 2014 (coffee; doi:10.1093/aje/kwu194). The documentation describes the coffee data as 21 studies; the file has 22 study identifiers, some being sex-specific series from one publication. Doses shown are the grid points nearest to the stated doses.
 
 **Table S9. Real data, three knots.**
 
@@ -195,19 +197,19 @@ The data sets are `alcohol_crc` and `coffee_mort`, distributed with the R packag
 
 | Item | Reported | Where / note |
 |---|---|---|
-| Aims defined | yes | Introduction, last paragraph; Methods, Aims |
-| Data-generating mechanisms: parametric model and parameters | yes | Methods; Table 1 |
-| Factors varied and how combined | yes | 7 scenarios x 4 values of k, full factorial; extension adds knot number (3, 4, 5) and 3 or 5 doses per study |
-| Estimands | yes | Methods, Estimands |
-| Methods compared, with software | yes | Methods, Methods compared; Software and seeds |
-| Performance measures defined | yes | coverage, width, bias, RMSE; paired coverage differences between knot numbers |
-| Number of replicates | yes | 500 |
-| Justification of number of replicates | partly | Monte Carlo SE reported; no prior precision target |
-| Monte Carlo standard errors | yes for extension, partly for main run | extension: all measures in knots_summary.csv, coverage in Table 4; main run: coverage and, via the identical three-knot re-run, all measures in knots_summary.csv |
-| Random number seeds and generator | partly | seeds given; generator is R default (Mersenne-Twister), parallel via set.seed per replicate |
-| Handling of non-convergence | yes | counted; none with 3 knots; Table 5 for 4 and 5 knots |
-| Code available | partly | supplementary files; no public repository yet |
-| Software versions | yes | Methods |
-| Results by scenario, not only averaged | yes | Tables 2-4 and 6; Figures 1-5 (Table 5 averages failures over scenarios) |
-| Exploratory vs pre-specified | partly | no registered protocol; extension dated in DESIGN_KNOTS.md |
-| Limitations of the simulation design | yes | Discussion, Limitations |
+| Aims defined | yes | Introduction (one question) |
+| Data-generating mechanisms | yes | Methods, Table 1; equal and unequal dose designs |
+| Factors varied and combined | yes | 7 curves x k (5, 15, 30 in main text; 10 in supplement for equal designs) x knots x design, full factorial within design |
+| Estimands | yes | log RR of dose x against dose 0 for the average study, x = 10 to 100 |
+| Methods compared, software | yes | Methods: two-stage fixed, MM, REML, REML + Jackson-Riley (with and without floor), one-stage REML; R 4.6.0, mixmeta, dosresmeta |
+| Performance measures | yes | coverage, width, bias, RMSE, Monte Carlo SE; proportion fitted |
+| Number of replicates | yes | 500 (two-stage equal designs), 50, or 25 with 30 studies (one-stage comparison and unequal designs; 200 planned, see supplement S1) |
+| Justification of number of replicates | partly | Monte Carlo SE reported (at most 1.6 points for 500, up to about 10 points for 25 to 50 replicates); no precision target set in advance |
+| Monte Carlo standard errors | yes | tables and supplement |
+| Seeds and generator | yes | supplement S2; Mersenne-Twister, set.seed per replicate |
+| Non-convergence | yes | one-stage fitted proportion in Table 3; two-stage failures in supplement Table S5 |
+| Code available | partly | supplementary files; public repository pending owner |
+| Software versions | yes | supplement S2 |
+| Results by scenario | yes | Tables 2-4, supplement |
+| Pre-specified vs exploratory | yes | main design fixed beforehand; extensions post hoc and labelled (Methods, supplement S1) |
+| Limitations | yes | Discussion |

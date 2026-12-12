@@ -1,0 +1,7 @@
+lin_d3_k5 3 n 500 differ 0 | coverage multi 93.08 study 93.08 | rmse 0.0465 0.0465 | width 0.1719 0.1719
+quad_d3_k15 3 n 500 differ 0 | coverage multi 90.48 study 90.48 | rmse 0.0515 0.0515 | width 0.1463 0.1463
+log_d3_k15 3 n 500 differ 5 | coverage multi 49.98 study 49.76 | rmse 0.3122 0.3023 | width 0.3644 0.355
+kink_d3_k15 3 n 500 differ 1 | coverage multi 54.9 study 54.86 | rmse 0.1261 0.126 | width 0.1592 0.1591
+kink_d3_k15 4 n 379 differ 0 | coverage multi 88.02 study 87.99 | rmse 0.0579 0.0579 | width 0.1609 0.1609
+log_d5_k15 3 n 500 differ 0 | coverage multi 41.18 study 41.18 | rmse 0.2524 0.2524 | width 0.2517 0.2517
+log_d5_k15 5 n 278 differ 2 | coverage multi 78.74 study 78.63 | rmse 0.0925 0.0926 | width 0.2107 0.2101

@@ -5,3 +5,5 @@
 **Deviation 2 (workers).** A helper (`code/corrected/run_r3_reverse.R`) ran a second worker pool over the same tasks, in reverse order, to shorten wall-clock time. It evaluates the same functions from `simulate_r3.R`, which was not changed.
 
 **Clarification.** In the equal designs, the two-stage REML comparator uses the first 100 replicates of the existing 500-replicate runs (same seeds). Main-text two-stage results by knot number use all 500 replicates (`results/knots_summary.csv`).
+
+**Correction (12 December 2026, referee check).** Deviation 1 above is wrong about what was completed. `results/r3` holds chunks 1 and 2 (replicates 1-50) for every setting with k = 5 or 15; for k = 30 only chunk 1 (replicates 1-25) is present for all settings (chunk 2 for some, chunk 4 for five, chunk 8 for some). There is no chunk 3 and no `results/r3_unused_chunks5-8` folder. The paper now uses replicates 1-50 for k = 5, 15 and 1-25 for k = 30.

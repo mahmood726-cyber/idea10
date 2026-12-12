@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 09-dose-response
-- **Status:** REVISED, not gate-passed
-- **Done:** Simulation with 4-5 knots, one-stage comparator and real-data fit (round 3). This re-analysis did NOT reproduce the older "two-stage DL best coverage" finding in this repo README: by that AI re-analysis (not independently confirmed), the coverage came from implementation errors.
-- **Open:** Round 3 needs independent review; human checks in HUMAN_STEPS.md (about 3 hours); authors. Per-replicate files are not included.
+- **Status:** REVISED 12 Dec after AI referee check; still major revision
+- **Done:** CORRECTION: the earlier draft claimed 100 replicates for the one-stage and unequal-design runs; only 50 (5 and 15 studies) and 25 (30 studies) were analysed. Text recomputed on what exists; one conclusion withdrawn; number check 1825/1825. This AI re-analysis did NOT reproduce the older "two-stage DL best coverage" finding in this repo README (not independently confirmed).
+- **Open:** Missing replicates not yet run (needs owner approval); independent human check (HUMAN_STEPS.md); authors. Per-replicate files are not included.
 

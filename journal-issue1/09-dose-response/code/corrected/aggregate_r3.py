@@ -1,19 +1,21 @@
 """Round 3 summaries: results/r3_summary.csv, r3_paired.csv and results/r3_tables.md (tables for the manuscript and supplement).
-Run from anywhere. Two-stage results for the equal designs come from results/knots (same seeds, first NR (=100) replicates)."""
+Run from anywhere. Two-stage results for the equal designs come from results/knots (same seeds, first nr(k) replicates)."""
 from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 R3 = ROOT / "results" / "r3"
-NR = 100
+def nr(k):       # blocks complete for ALL settings on disk: replicates 1-50 for k = 5, 15; 1-25 for k = 30 (PLAN_R3_NOTES.md)
+    return np.where(k == 30, 25, 50)
+MINFIT = 10      # coverage is not tabulated when fewer data sets were fitted (reporting rule added at review)
 LAB = {"1_linear": "1 Linear", "2_quadratic": "2 Quadratic", "3_log": "3 Logarithmic", "4_threshold": "4 Threshold",
        "5_ushape": "5 U-shaped", "6_jshape": "6 Kinked increasing", "7_curved_het": "7 Quadratic, curved heterogeneity"}
 files = sorted(R3.glob("*.csv"))
 r = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
 r["scenario"] = r.scenario.astype(str); r["design"] = r.design.astype(str)
-r = r[r.rep <= NR]
+r = r[r.rep <= nr(r.k)]
 kn = pd.concat([pd.read_csv(f) for f in sorted((ROOT / "results" / "knots").glob("*.csv"))], ignore_index=True)
-kn = kn[(kn.rep <= NR) & (kn.method == "two_reml")].copy()
+kn = kn[(kn.rep <= nr(kn.k)) & (kn.method == "two_reml")].copy()
 kn["scenario"] = kn.scenario.astype(str); kn["design"] = "A" + kn.design.astype(str); kn["method"] = "two_reml"
 a = r[r.design.isin(["A3", "A5"])]
 b = r[r.design == "B"]
@@ -46,7 +48,7 @@ def g(design, sc, k, knots, method):
     q = s[(s.design == design) & (s.scenario == sc) & (s.k == k) & (s.knots == knots) & (s.method == method)]
     return q.iloc[0] if len(q) else None
 def f(x, pct=True):
-    if x is None: return "-"
+    if x is None or x.n_ok < MINFIT: return "-"
     c = x.coverage
     return "-" if not np.isfinite(c) else f"{100 * c:.1f}"
 def fit(x): return "-" if x is None else f"{100 * x.n_ok / x.n_rep:.0f}"
@@ -72,7 +74,7 @@ for sc, lab in LAB.items():
             for nk in kl:
                 t = g(des, sc, k, nk, "two_reml"); o = g(des, sc, k, nk, "one_reml")
                 p = pdf[(pdf.design == des) & (pdf.scenario == sc) & (pdf.k == k) & (pdf.knots == nk)] if len(pdf) else pdf
-                ps = "-" if (len(p) == 0) else f"{100 * p.iloc[0]['diff']:+.1f} ({100 * p.iloc[0]['diff_mcse']:.1f})"
+                ps = "-" if (len(p) == 0 or p.iloc[0].n_both < MINFIT) else f"{100 * p.iloc[0]['diff']:+.1f} ({100 * p.iloc[0]['diff_mcse']:.1f})"
                 nb = "0" if len(p) == 0 else str(int(p.iloc[0].n_both))
                 wt = "-" if t is None or not np.isfinite(t.width) else f"{t.width:.3f}"
                 wo = "-" if o is None or not np.isfinite(o.width) else f"{o.width:.3f}"

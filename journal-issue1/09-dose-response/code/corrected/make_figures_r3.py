@@ -13,13 +13,13 @@ fig, ax = plt.subplots(1, 4, figsize=(7.2, 2.4), sharey=True)
 for a, (sc, lab) in zip(ax, SC):
     for des, nk, me, name, col, ls in lines:
         q = s[(s.design == des) & (s.scenario == sc) & (s.knots == nk) & (s.method == me)].sort_values("k")
-        q = q[q.coverage.notna()]
+        q = q[q.coverage.notna() & (q.n_ok >= 10) & q.k.isin([5, 15, 30])]
         if len(q):
             a.errorbar(q.k, 100 * q.coverage, yerr=196 * q.coverage_mcse.fillna(0), color=col, ls=ls, marker="o", ms=3, lw=1, label=name)
     a.axhline(95, color="black", lw=.6, ls=":"); a.set_title(lab, fontsize=8, loc="left"); a.set_xlabel("Number of studies (k)")
     a.set_xticks([5, 15, 30])
-ax[0].set_ylabel("Coverage of 95% CI (%)"); ax[0].set_ylim(30, 100); ax[-1].legend(frameon=False, fontsize=6.5, loc="lower right")
-fig.tight_layout(); fig.savefig(F / "figure_r3_coverage.png", dpi=300); plt.close(fig)
+ax[0].set_ylabel("Coverage of 95% CI (%)"); ax[0].set_ylim(30, 100); fig.legend(*ax[0].get_legend_handles_labels(), frameon=False, fontsize=6.5, loc="lower center", ncol=3)
+fig.tight_layout(rect=(0, .08, 1, 1)); fig.savefig(F / "figure_r3_coverage.png", dpi=300); plt.close(fig)
 
 d = pd.read_csv(ROOT / "results" / "real_curves.csv")
 sty = {"two_fixed": ("Fixed effect", "#cc0000"), "two_reml": ("REML, two-stage", "#0b5394"), "one_reml": ("REML, one-stage", "#38761d"),

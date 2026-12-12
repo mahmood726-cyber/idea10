@@ -1,0 +1,12 @@
+lin_d3_k5 3 failed 0 | of fitted: share with a study curve SE>1: 0.278  >10: 0.012 median worst 0.51
+   failing-study dose counts per interval (below k2,...,above last knot): [] total 0
+quad_d3_k15 3 failed 0 | of fitted: share with a study curve SE>1: 0.63  >10: 0.058 median worst 1.36
+   failing-study dose counts per interval (below k2,...,above last knot): [] total 0
+quad_d3_k15 4 failed 20 | of fitted: share with a study curve SE>1: 1.0  >10: 0.929 median worst 82.36
+   failing-study dose counts per interval (below k2,...,above last knot): [((np.int64(3), np.int64(0), np.int64(0), np.int64(0)), 15), ((np.int64(2), np.int64(1), np.int64(0), np.int64(0)), 3), ((np.int64(0), np.int64(0), np.int64(0), np.int64(3)), 1), ((np.int64(0), np.int64(0), np.int64(1), np.int64(2)), 1)] total 20
+log_d5_k15 4 failed 3 | of fitted: share with a study curve SE>1: 0.883  >10: 0.229 median worst 2.86
+   failing-study dose counts per interval (below k2,...,above last knot): [((np.int64(5), np.int64(0), np.int64(0), np.int64(0)), 3)] total 3
+log_d5_k15 5 failed 105 | of fitted: share with a study curve SE>1: 1.0  >10: 0.891 median worst 71.2
+   failing-study dose counts per interval (below k2,...,above last knot): [((np.int64(1), np.int64(4), np.int64(0), np.int64(0), np.int64(0)), 20), ((np.int64(3), np.int64(2), np.int64(0), np.int64(0), np.int64(0)), 19), ((np.int64(2), np.int64(3), np.int64(0), np.int64(0), np.int64(0)), 18), ((np.int64(0), np.int64(0), np.int64(0), np.int64(4), np.int64(1)), 11), ((np.int64(0), np.int64(0), np.int64(0), np.int64(3), np.int64(2)), 6), ((np.int64(0), np.int64(5), np.int64(0), np.int64(0), np.int64(0)), 5)] total 112
+lin_d5_k30 5 failed 230 | of fitted: share with a study curve SE>1: 1.0  >10: 0.985 median worst 418.73
+   failing-study dose counts per interval (below k2,...,above last knot): [((np.int64(2), np.int64(3), np.int64(0), np.int64(0), np.int64(0)), 53), ((np.int64(1), np.int64(4), np.int64(0), np.int64(0), np.int64(0)), 43), ((np.int64(3), np.int64(2), np.int64(0), np.int64(0), np.int64(0)), 37), ((np.int64(0), np.int64(0), np.int64(0), np.int64(4), np.int64(1)), 27), ((np.int64(0), np.int64(0), np.int64(0), np.int64(5), np.int64(0)), 25), ((np.int64(0), np.int64(0), np.int64(0), np.int64(3), np.int64(2)), 21)] total 319

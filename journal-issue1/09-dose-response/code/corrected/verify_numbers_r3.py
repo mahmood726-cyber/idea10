@@ -1,4 +1,5 @@
-"""Round 3: checks every number in the abstract and main tables (and the other typed numbers in the prose) against raw result files.
+"""SUPERSEDED 12 December 2026 by ../verify_numbers.py (this script assumes 100 replicates).
+Round 3: checks every number in the abstract and main tables (and the other typed numbers in the prose) against raw result files.
 Exit code 1 on any mismatch. Run from anywhere after fill_manuscript.py."""
 from pathlib import Path
 import re, sys, json, subprocess, numpy as np, pandas as pd

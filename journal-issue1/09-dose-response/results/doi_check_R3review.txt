@@ -1,0 +1,20 @@
+1 10.1093/oxfordjournals.aje.a116237 OK Methods for Trend Estimation from Summarized Dose-Response D | 1992 | 135 1301-1309
+2 10.1093/aje/kwr265 OK Meta-Analysis for Linear and Nonlinear Dose-Response Relatio | 2011 | 175 66-73
+3 10.18637/jss.v072.c01 OK Multivariate Dose-Response Meta-Analysis: The
+               | 2016 | 72 None
+4 10.1007/978-3-319-19425-7 OK Regression Modeling Strategies | 2015 | None None
+5 10.1002/sim.3841 OK Dose‐response analyses using restricted cubic spline functio | 2010 | 29 1037-1057
+6 10.1002/sim.5471 OK Multivariate meta‐analysis for non‐linear and other multi‐pa | 2012 | 31 3821-3839
+7 10.1002/sim.8362 OK An extended mixed‐effects framework for meta‐analysis | 2019 | 38 5429-5444
+8 10.1177/0962280218773122 OK One-stage dose–response meta-analysis for aggregated data | 2018 | 28 1579-1596
+9 10.1177/0962280220982643 OK A Bayesian dose–response meta-analysis model: A simulations  | 2021 | 30 1358-1372
+10 10.1002/sim.8086 OK Using simulation studies to evaluate statistical methods | 2019 | 38 2074-2102
+11 10.1002/bimj.201200152 OK A matrix‐based method of moments for fitting the multivariat | 2013 | 55 231-245
+12 10.1002/sim.5957 OK A refined method for multivariate meta‐analysis and meta‐reg | 2013 | 33 541-554
+12 10.1002/sim.6150 OK Correction | 2014 | 33 3060-3060
+13 10.1186/s12874-015-0091-1 OK Hartung-Knapp-Sidik-Jonkman approach and its modification fo | 2015 | 15 None
+14 10.18637/jss.v036.i03 OK Conducting Meta-Analyses in
+                    <i>R</i>
+    | 2010 | 36 None
+15 10.1093/aje/kwu194 OK Coffee Consumption and Mortality From All Causes, Cardiovasc | 2014 | 180 763-775
+16 10.2307/2986270 OK Regression Using Fractional Polynomials of Continuous Covari | 1994 | 43 429
