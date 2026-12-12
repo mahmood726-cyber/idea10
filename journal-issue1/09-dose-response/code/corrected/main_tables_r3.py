@@ -18,7 +18,7 @@ for sc, lab in LAB.items():
     row = [kc(3, sc, 15, 3, "two_fixed"), kc(3, sc, 5, 3), kc(3, sc, 15, 3), kc(3, sc, 30, 3), kc(3, sc, 15, 4), kc(5, sc, 15, 5)]
     out.append(f"| {lab} | " + " | ".join(f1(v) for v in row) + " |")
 out.append("")
-# Table 3: fitted percentages, two-stage and one-stage REML, k = 15 (first 50 replicates)
+# Table 3: fitted percentages, two-stage and one-stage REML, k = 15 (first 100 replicates)
 out += ["T3", "| Scenario | 3 doses, 4 knots: two-stage | 3 doses, 4 knots: one-stage | 5 doses, 4 knots: two-stage | 5 doses, 4 knots: one-stage | 5 doses, 5 knots: two-stage | 5 doses, 5 knots: one-stage |", "|---|---|---|---|---|---|---|"]
 def fitp(des, sc, k, nk, me):
     q = s[(s.design == des) & (s.scenario == sc) & (s.k == k) & (s.knots == nk) & (s.method == me)]

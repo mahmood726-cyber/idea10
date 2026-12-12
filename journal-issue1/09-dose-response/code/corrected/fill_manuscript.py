@@ -30,7 +30,7 @@ rep = {
  "FIXED": f"{F[0]:.1f} to {F[1]:.1f}%",
  "PAIRED_N": f"{N['paired_n']:,}", "PAIRED_MAX": f"{N['paired_absdiff_max_points']:.1f}",
  "ONE4": f"{four.min():.0f} to {four.max():.0f}% (mean {four.mean():.0f}%)" ,
- "ONE5": f"{five.min():.0f} to {five.max():.0f}% (mean {five.mean():.1f}%)",
+ "ONE5": f"{five.min():.0f} to {five.max():.0f}%",
  "B_LIN": f"{bl.min():.1f} to {bl.max():.1f}%",
  "ONEB4": f"{b4.min():.0f} to {b4.max():.0f}% (mean {b4.mean():.0f}%)",
  "ALC_FIX": f"{ratio('alcohol_crc','two_fixed'):.2f} times", "COF_FIX": f"{ratio('coffee_mort','two_fixed'):.2f} times",
@@ -43,7 +43,7 @@ sg = lambda a, b: f"{a:+.0f} to {b:+.0f}".replace("-", "−")
 jr = pd.concat([t3.two_reml_jr - t3.two_reml, t3.two_reml_jr_floor - t3.two_reml]); mm = t3.two_mm - t3.two_reml
 rep["JR_RANGE"] = sg(jr.min(), jr.max()); rep["MM_RANGE"] = sg(mm.min(), mm.max())
 raw = pd.concat([pd.read_csv(f) for f in sorted((res / "r3").glob("*.csv"))], ignore_index=True)
-raw["scenario"] = raw.scenario.astype(str); raw = raw[raw.rep <= np.where(raw.k == 30, 25, 50)]
+raw["scenario"] = raw.scenario.astype(str); raw = raw[raw.rep <= 100]
 kr = pd.concat([pd.read_csv(f) for f in sorted((res / "knots").glob("*.csv"))], ignore_index=True)
 kr = kr[kr.method == "two_reml"].copy(); kr["scenario"] = kr.scenario.astype(str); kr["design"] = "A" + kr.design.astype(str)
 pm = kr.merge(raw[(raw.method == "one_reml") & raw.design.isin(["A3", "A5"])], on=["design", "scenario", "k", "rep", "knots"], suffixes=("_t", "_o"))
@@ -57,6 +57,12 @@ eq = ks[(ks.design == 3) & (ks.knots == 3) & (ks.method == "two_reml")].set_inde
 dif = 100 * (ub["mean"] - eq.coverage); se = 100 * np.sqrt(ub["std"] ** 2 / ub["count"] + eq.coverage_mcse ** 2)
 rep["U_LOWER"] = f"{int((dif < -2 * se).sum())}"; rep["U_HIGHER"] = f"{int((dif > 2 * se).sum())}"
 rep["U_RANGE"] = sg(dif.min(), dif.max())
+is5 = dif.index.get_level_values("k") == 5
+words = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "all"}
+assert (dif[is5] < 0).all()   # the text says "all seven curves"
+rep["U5_SIG"] = words[int((dif[is5] < -2 * se[is5]).sum())]
+rep["U5_RANGE"] = f"{-dif[is5].max():.1f} to {-dif[is5].min():.1f}"
+rep["U1530_SIG"] = words[int((dif[~is5].abs() > 2 * se[~is5]).sum())]; rep["U1530_RANGE"] = sg(dif[~is5].min(), dif[~is5].max())
 pv = B.pivot_table(index=["scenario", "k", "rep"], columns="method", values="cov")
 jf = (pv.two_reml_jr_floor - pv.two_reml).groupby(level=[0, 1]).agg(["mean", "std", "count"])
 rep["JRF_HIGHER"] = f"{int((jf['mean'] > 2 * jf['std'] / np.sqrt(jf['count'])).sum())} of 21"; rep["JRF_MAX"] = f"{100 * jf['mean'].max():.0f}"
@@ -79,7 +85,7 @@ rep["ABSTRACT_RESULTS"] = (f"With three knots, REML intervals covered the true c
   f"Four knots raised coverage for the threshold, U-shaped and kinked curves to {lo4:.0f} to {hi4:.0f}%, but not for the logarithmic curve ({N['reml4_3doses']['3_log'][0]:.0f} to {N['reml4_3doses']['3_log'][1]:.0f}%). "
   f"With five knots and 30 studies, {fail5:.0f}% of data sets could not be fitted in two stages even with five doses per study. "
   f"A one-stage model almost always gave the same intervals when it converged, but it converged in {four.min():.0f} to {four.max():.0f}% of data sets with four knots and at most {five.max():.0f}% with five. "
-  f"Unequal designs showed no consistent further loss of three-knot coverage. In two real data sets, fixed-effect intervals were {wd('coffee_mort','two_fixed').mean():.2f} and {wd('alcohol_crc','two_fixed').mean():.2f} times as wide as REML intervals.")
+  f"Unequal designs lowered three-knot coverage with 5 studies (by up to {-dif[is5].min():.0f} points); with 15 or 30 studies no difference exceeded two standard errors. In two real data sets, fixed-effect intervals were {wd('coffee_mort','two_fixed').mean():.2f} and {wd('alcohol_crc','two_fixed').mean():.2f} times as wide as REML intervals.")
 refs = open(Path(__file__).parent / "refs_r3.txt", encoding="utf-8").read().strip()
 for k, v in rep.items(): tpl = tpl.replace(f"@@{k}@@", v)
 tpl = tpl.replace("@@REFS@@", refs)

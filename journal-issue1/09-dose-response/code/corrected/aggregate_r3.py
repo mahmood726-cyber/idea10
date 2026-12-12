@@ -1,21 +1,20 @@
 """Round 3 summaries: results/r3_summary.csv, r3_paired.csv and results/r3_tables.md (tables for the manuscript and supplement).
-Run from anywhere. Two-stage results for the equal designs come from results/knots (same seeds, first nr(k) replicates)."""
+Run from anywhere. Two-stage results for the equal designs come from results/knots (same seeds, first NR (=100) replicates)."""
 from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 R3 = ROOT / "results" / "r3"
-def nr(k):       # blocks complete for ALL settings on disk: replicates 1-50 for k = 5, 15; 1-25 for k = 30 (PLAN_R3_NOTES.md)
-    return np.where(k == 30, 25, 50)
+NR = 100         # every setting has replicates 1-100 (chunks 1-4); later blocks in some settings are not used
 MINFIT = 10      # coverage is not tabulated when fewer data sets were fitted (reporting rule added at review)
 LAB = {"1_linear": "1 Linear", "2_quadratic": "2 Quadratic", "3_log": "3 Logarithmic", "4_threshold": "4 Threshold",
        "5_ushape": "5 U-shaped", "6_jshape": "6 Kinked increasing", "7_curved_het": "7 Quadratic, curved heterogeneity"}
 files = sorted(R3.glob("*.csv"))
 r = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
 r["scenario"] = r.scenario.astype(str); r["design"] = r.design.astype(str)
-r = r[r.rep <= nr(r.k)]
+r = r[r.rep <= NR]
 kn = pd.concat([pd.read_csv(f) for f in sorted((ROOT / "results" / "knots").glob("*.csv"))], ignore_index=True)
-kn = kn[(kn.rep <= nr(kn.k)) & (kn.method == "two_reml")].copy()
+kn = kn[(kn.rep <= NR) & (kn.method == "two_reml")].copy()
 kn["scenario"] = kn.scenario.astype(str); kn["design"] = "A" + kn.design.astype(str); kn["method"] = "two_reml"
 a = r[r.design.isin(["A3", "A5"])]
 b = r[r.design == "B"]
