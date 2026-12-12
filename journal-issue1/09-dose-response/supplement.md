@@ -4,7 +4,7 @@
 
 The three-knot design (seven scenarios, k = 5, 10, 15, 30, five second-stage methods, 500 replicates, seeds 20261208 + 100000 j + r for cell j and replicate r) was fixed before it was run. The knot extension (four and five knots; five non-reference doses per study; seeds 20261209 + 100000 j + r; 500 replicates) was specified in writing, with a time stamp, on 9 December 2026, after the three-knot results were known and before any four- or five-knot result existed. The one-stage comparison, the unequal designs and the real-data analysis were specified in a plan file on 10 December 2026 (hashes of the plan and of the simulation script were recorded before the runs); they are post hoc with respect to all earlier results. The plan fixed 200 replicates per cell for the one-stage and unequal designs, k = 5, 15 and 30, and a rule for reducing replicates if the run was too slow. No setting of the data generation or estimators was changed after results were seen.
 
-**Deviations from the plan.** (1) Replicates. The plan fixed 200 per setting and allowed a reduction to 100 only if the run was projected to exceed 8 hours; the projection was about 5 hours, but 100 were done. They were run in two sittings with the same script and seeds. The first sitting, on 10 December 2026, was stopped for lack of computing time; a note written then stated that 100 replicates had been completed for all settings. A check of the result files on 12 December found only replicates 1 to 50 for settings with 5 or 15 studies and 1 to 25 for all settings with 30 studies, and the paper was revised to those numbers. The missing replicates were then run on 12 December. The extension to 100 was therefore made after the smaller set of results had been seen; the target of 100 was the one fixed in the plan, and no setting was changed. All tables, figures and text use replicates 1 to 100 for every setting. Some settings also have replicates 176 to 200, which are not used. (2) A second pool of workers ran the same tasks in reverse order to save time. (3) Added after the runs: coverage is not tabulated when fewer than 10 data sets were fitted. The plan, hashes, scripts and result files are in the repository (to be confirmed by the owner).
+**Deviations from the plan.** (1) The plan fixed 200 replicates per setting, reducible to 100 only if the run was projected to exceed 8 hours; 100 were run although the projection was about 5 hours. They were completed in two stages: results for the first 25 to 50 replicates had been seen before the rest were run, with the same script, seeds and settings. All reported results use replicates 1 to 100; some settings also have replicates 176 to 200, which are not used. (2) A second pool of workers ran the same tasks in reverse order to save time. (3) Added after the runs: coverage is not tabulated when fewer than 10 data sets were fitted. (4) Added after review (12 December 2026): the comparison of three knot positions (code/corrected/knot_placement.R; results/knot_placement), using the seeds of the main two-stage analysis. The plan, hashes, scripts and result files are in the repository (to be confirmed by the owner).
 
 ## S2. Software, seeds and numerical checks
 
@@ -291,7 +291,7 @@ Failure rule. A data set was not fitted if any study's first-stage coefficients 
 
 The data sets are `alcohol_crc` and `coffee_mort`, distributed with the R package dosresmeta (GPL-2) and described in its documentation, which cites Orsini et al. 2012 (alcohol; doi:10.1093/aje/kwr265) and Crippa et al. 2014 (coffee; doi:10.1093/aje/kwu194). The documentation describes the coffee data as 21 studies; the file has 22 study identifiers, some being sex-specific series from one publication. Doses shown are the grid points nearest to the stated doses.
 
-**Table S9. Real data, three knots.**
+**Table S9. Real data, three knots.** Ratios here are means over the four doses shown; the main text averages over the whole plotted range, so values differ slightly.
 
 Alcohol (g/day) and colorectal cancer, 3 knots. Relative risk against dose 0 (95% CI); width ratio = CI width on the log scale divided by that of two-stage REML.
 
@@ -360,10 +360,10 @@ Coffee (cups/day) and all-cause mortality, 4 knots. Relative risk against dose 0
 | Item | Reported | Where / note |
 |---|---|---|
 | Aims defined | yes | Introduction (one question) |
-| Data-generating mechanisms | yes | Methods, Table 1; equal and unequal dose designs |
+| Data-generating mechanisms | yes | Methods, Table 1; equal and unequal dose designs; error model stated in Methods |
 | Factors varied and combined | yes | 7 curves x k (5, 15, 30 in main text; 10 in supplement for equal designs) x knots x design, full factorial within design |
 | Estimands | yes | log RR of dose x against dose 0 for the average study, x = 10 to 100 |
-| Methods compared, software | yes | Methods: two-stage fixed, MM, REML, REML + Jackson-Riley (with and without floor), one-stage REML; R 4.6.0, mixmeta, dosresmeta |
+| Methods compared, software | yes | Methods: two-stage fixed, MM, REML, REML + Jackson-Riley (with and without floor), one-stage REML; knot positions, including a post hoc comparison of three placements (Table 5); R 4.6.0, mixmeta 1.2.2, dosresmeta 2.2.0 |
 | Performance measures | yes | coverage, width, bias, RMSE, Monte Carlo SE; proportion fitted |
 | Number of replicates | yes | 500 (two-stage equal designs), 100 (one-stage comparison and unequal designs; 200 planned, see supplement S1) |
 | Justification of number of replicates | partly | Monte Carlo SE reported (at most 1.6 points for 500, up to about 6 points for 100 replicates); no precision target set in advance |
@@ -372,6 +372,6 @@ Coffee (cups/day) and all-cause mortality, 4 knots. Relative risk against dose 0
 | Non-convergence | yes | one-stage fitted proportion in Table 3; two-stage failures in supplement Table S5 |
 | Code available | partly | supplementary files; public repository pending owner |
 | Software versions | yes | supplement S2 |
-| Results by scenario | yes | Tables 2-4, supplement |
+| Results by scenario | yes | Tables 2-5, supplement |
 | Pre-specified vs exploratory | yes | main design fixed beforehand; extensions post hoc and labelled (Methods, supplement S1) |
 | Limitations | yes | Discussion |

@@ -1,2 +1,2 @@
-1830 checks, 1830 passed, 0 failed (manuscript.md, supplement.md)
+1857 checks, 1857 passed, 0 failed (manuscript.md, supplement.md)
 NOT RE-DERIVED (supplement prose, no script here): S2 (c) 1e-15 three-knot re-run; S2 (d) independent Python re-implementation and the 1.4-point figure; S2 other-cell REML and MM-basis figures (0.9 points, 30%); figure images.

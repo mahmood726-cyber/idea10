@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 09-dose-response
-- **Status:** REVISED 12 Dec; AI referee: minor revision
-- **Done:** Now uses 100 replicates in all 63 settings (200 were planned); earlier drafts analysed only 25 or 50. With 5 studies, unequal designs now show lower coverage than equal designs; Monte Carlo error is at most about 6 points. Number check 1830/1830. This AI re-analysis did NOT reproduce the older "two-stage DL best coverage" finding in this repo README (not independently confirmed).
-- **Open:** Independent human check (HUMAN_STEPS.md); authors and other owner facts; journal (JATS) build. Per-replicate files are not included.
+- **Status:** REVISED 12 Dec after AI editorial/integrity panel (major revision; fixes applied); not re-reviewed
+- **Done:** New post hoc run: coverage depends strongly on knot position (logarithmic curve 36 to 66% with percentile knots, 72 to 77% with knots at 0, 10, 50, which lowers it for other curves). Do not quote the old logarithmic figures without that. Table 1 had the wrong U-shaped and kinked formulas; corrected. Number check 1857/1857.
+- **Open:** Re-review; independent human check (HUMAN_STEPS.md); owner facts; public archive. Per-replicate files are not included.
 

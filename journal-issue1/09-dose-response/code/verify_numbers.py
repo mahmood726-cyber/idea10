@@ -128,8 +128,13 @@ DEFS = {"linear": "function(x) 0.01 * x,", "quadratic": "function(x) 0.01 * x - 
         "log": "function(x) 0.3 * log(x + 1)", "threshold": "function(x) 0.01 * pmax(x - 50, 0)",
         "ushape": "function(x) 0.0002 * (x - 50)^2",
         "jshape": "function(x) ifelse(x < 20, -0.01 * (20 - x), 0.0002 * (x - 20)^2)"}
-FORM = ["0.01x", "0.01x - 0.0001x^2", "0.3 ln(x + 1)", "0.01 max(x - 50, 0)", "0.0002(x - 50)^2",
-        "-0.01(20 - x) if x < 20, else 0.0002(x - 20)^2", "0.01x - 0.0001x^2"]
+FORM = ["0.01x", "0.01x - 0.0001x^2", "0.3 ln(x + 1)", "0.01 max(x - 50, 0)", "0.0002[(x - 50)^2 - 2500]",
+        "-0.01(20 - x) + 0.2 if x < 20, else 0.0002(x - 20)^2 + 0.2", "0.01x - 0.0001x^2"]
+# the printed curve is f(x) - f(0), which is what simulate.R puts in the data
+_x = np.arange(0, 101.0)
+chk("Table 1 U-shaped formula equals f(x)-f(0)", np.allclose(0.0002 * ((_x - 50) ** 2 - 2500), 0.0002 * (_x - 50) ** 2 - 0.0002 * 2500))
+_j = lambda x: np.where(x < 20, -0.01 * (20 - x), 0.0002 * (x - 20) ** 2)
+chk("Table 1 kinked formula equals f(x)-f(0)", np.allclose(np.where(_x < 20, -0.01 * (20 - _x) + 0.2, 0.0002 * (_x - 20) ** 2 + 0.2), _j(_x) - _j(np.array(0.0))))
 tau = [float(v) for v in re.search(r"tau\s+= c\(([^)]*)\)", simR).group(1).split(",")]
 tauq = [float(v) for v in re.search(r"tau_quad = c\(([^)]*)\)", simR).group(1).split(",")]
 for c, d in DEFS.items():
@@ -365,17 +370,26 @@ def wratio(ds, me, nk=3):
 
 
 # design constants, each tied to the code or the raw files
-say("seven true curves with 5 to 30 studies", len(SC) == 7 and sorted(kn.k.unique()) == list(ALLK))
-say("using three to five spline knots", sorted(kn.knots.unique()) == [3, 4, 5])
-say("used 500 replicates per setting; one-stage and unequal-design analyses used 100", True)
-say("Two open real data sets", rc.dataset.nunique() == 2)
+kp = pd.read_csv(RES / "knot_placement" / "coverage.csv")
+P = ["all_doses_10_50_90", "nonref_doses_10_50_90", "fixed_0_10_50"]
+def KP(sc, p, k): return 100 * float(kp[(kp.scenario == sc) & (kp.placement == p) & (kp.k == k)].coverage.iloc[0])
+def span(sc, p): return rng([KP(sc, p, k) for k in (5, 15, 30)])
+chk("knot rerun reproduces the main three-knot results", all(abs(KP(sc, P[0], k) - K(3, sc, k, 3)) < 1e-6 for sc in SC for k in (5, 15, 30)))
+knP = rd_text = (ROOT / "code" / "corrected" / "knot_placement.R").read_text(encoding="utf-8")
+say("seven known true curves, 5 to 30 studies", len(SC) == 7 and sorted(kn.k.unique()) == list(ALLK))
+say("with three to five knots", sorted(kn.knots.unique()) == [3, 4, 5])
+say("Two real data sets", rc.dataset.nunique() == 2)
 # abstract results
-say(f"covered the true curve {min(lin):.0f} to {max(lin):.0f}% of the time for a linear curve but {rng(log)}% for a logarithmic curve")
-say(f"U-shaped and kinked curves to {rng(four)}%, but not for the logarithmic curve ({rng(log4)}%)")
-say(f"With five knots and 30 studies, {fail5:.0f}% of data sets could not be fitted in two stages even with five doses per study")
-say(f"converged in {rng(fit4)}% of data sets with four knots and at most {max(fit5):.0f}% with five")
-say(f"fixed-effect intervals were {wratio('coffee_mort', 'two_fixed').mean():.2f} and {wratio('alcohol_crc', 'two_fixed').mean():.2f} times as wide as REML intervals")
-say("close to 95% only")
+say(f"coverage was {min(lin):.0f} to {max(lin):.0f}% for a straight-line truth but {rng(log)}% for a logarithmic one")
+say(f"Fixed knots at doses 0, 10 and 50 gave {span('3_log', P[2])}% for the logarithmic curve", "c(0, 10, 50)" in knP)
+say(f"U-shaped and kinked curves to {rng(four)}%")
+say(f"With five knots and 30 studies, {fail5:.0f}% of data sets could not be fitted")
+say(f"did so in {rng(fit4)}% of data sets with four knots and at most {max(fit5):.0f}% with five")
+say(f"were {wratio('coffee_mort', 'two_fixed').mean():.2f} and {wratio('alcohol_crc', 'two_fixed').mean():.2f} times as wide as random-effects intervals")
+u5 = re.search(r"unequal designs lowered three-knot coverage by ([\d.]+ to [\d.]+) points", body)
+chk("abstract unequal range found", u5); 
+if u5: say(f"With 5 studies, unequal designs lowered three-knot coverage by {u5.group(1)} points; with 15 or 30 studies", f"by {u5.group(1)} points, and by more than" in body)
+say("close to 95% for the linear curve in all three placements", all(KP("1_linear", p, k) > 92 for p in P for k in (5, 15, 30)))
 absw = len(re.search(r"## Abstract(.*?)\*\*Keywords", ms, re.S).group(1).split())
 chk(f"abstract length {absw} <= 350 words", absw <= 350)
 # methods
@@ -384,12 +398,33 @@ say("uniform on 80 to 100", "100 - runif(1, 0, 20)" in simR)
 say("a reference group at dose 0")
 say("0.05(1 + 0.1x/100) at dose x", "0.05 * (1 + 0.1 * x / 100)" in simR)
 say("against dose 0, plus a study-specific deviation b1(x/100) (scenario 7 added b2(x/100)^2)", "b2 * (x / 100)^2" in simR)
-say("with 5, 15 or 30 studies and 500 replicates per setting")
-say("the plan fixed 200 replicates per setting, or 100 if the run was projected to exceed 8 hours",
-    "up to 200 replicates per cell" in (ROOT / "PLAN_R3.md").read_text(encoding="utf-8")
-    and "8 hours" in (ROOT / "PLAN_R3.md").read_text(encoding="utf-8"))
-say("100 replicates were completed for every setting, in two sittings (10 and 12 December 2026)")
-say("All results use replicates 1 to 100; an extra block of 25 replicates")
+say("with 5, 10, 15 or 30 studies (10 only in the two-stage equal designs, reported in the supplement) and 500 replicates per setting", sorted(kn.k.unique()) == list(ALLK))
+say("used 100 replicates per setting instead of the planned 200. The first 25 or 50 had been analysed before the remaining replicates were run",
+    "up to 200 replicates per cell" in (ROOT / "PLAN_R3.md").read_text(encoding="utf-8"))
+k15 = kp[(kp.placement == P[0]) & (kp.k == 15)]
+say(f"three knots lay on average near doses 0, {k15.knot2.mean():.0f} and {k15.knot3.mean():.0f}", (k15.knot1 == 0).all())
+say("10th, 50th and 90th percentiles of the non-reference doses only, and fixed knots at doses 0, 10 and 50", "d$dose[d$dose > 0]" in knP and "c(0, 10, 50)" in knP)
+say("R 4.6.0 was used with mixmeta 1.2.2 and dosresmeta 2.2.0", "R version 4.6.0" in (RES / "r3" / "sessionInfo.txt").read_text() and "dosresmeta_2.2.0 mixmeta_1.2.2" in (RES / "real_sessionInfo.txt").read_text())
+say("With 500 replicates the standard error of a coverage near 95% is about 1 point", round(100 * np.sqrt(.95 * .05 / 500)) == 1)
+# knot-position results
+lin3 = [KP("1_linear", p, k) for p in P for k in (5, 15, 30)]
+say(f"between {min(lin3):.1f} and {max(lin3):.1f}% in all three positions")
+say(f"fixed knots at 0, 10 and 50 raised coverage from {span('3_log', P[0])}% to {span('3_log', P[2])}%, still short of 95%", all(KP("3_log", P[2], k) < 90 for k in (5, 15, 30)))
+say(f"lowered it to {span('3_log', P[1])}%", all(KP("3_log", P[1], k) < KP("3_log", P[0], k) for k in (5, 15, 30)))
+say(f"for example from {span('4_threshold', P[0])}% to {span('4_threshold', P[2])}% for the threshold curve",
+    all(KP(sc, P[2], k) < KP(sc, P[0], k) for sc in SC if sc not in ("1_linear", "3_log") for k in (5, 15, 30)))
+say("helped the threshold and kinked curves but not the U-shaped or quadratic curves",
+    all((KP(sc, P[1], k) > KP(sc, P[0], k)) == (sc in ("4_threshold", "6_jshape")) for sc in ("4_threshold", "6_jshape", "5_ushape", "2_quadratic") for k in (5, 15, 30)))
+say(f"at least {int(kp.n_ok.min())} of 500 were fitted in every setting")
+say("500 replicates per entry")
+say('fixed" puts knots at doses 0, 10 and 50')
+# Table 5
+t5 = [l for l in ms.split("**Table 5.")[1].split("\n") if re.match(r"\| \d ", l)]
+chk("Table 5 has 7 rows", len(t5) == 7)
+for l in t5:
+    c = [x.strip() for x in l.strip("|").split("|")]
+    sc = next(x for x in SC if x.startswith(c[0].split()[0] + "_"))
+    chk(f"Table 5 row {c[0]}", c[1:] == [f"{KP(sc, p, k):.0f}" for p in P for k in (5, 15, 30)])
 r3R = (ROOT / "code" / "corrected" / "simulate_r3.R").read_text(encoding="utf-8")
 say("two to five non-reference doses (equally likely)", "sample(2:5, 1)" in r3R)
 say("multiplied by exp(0.5z)", "exp(0.5 * rnorm(1))" in r3R)
@@ -485,7 +520,8 @@ W = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 
 say("Compared with the equal three-dose design (500 replicates)")
 say(f"unequal-design coverage with 5 studies was lower for all seven curves, by {-five.max():.1f} to {-five.min():.1f} points, and by more than two standard errors of the difference for {W[int((five < -2 * se5).sum())]} of them", (five < 0).all())
 say(f"With 15 or 30 studies, {W[int((np.abs(rest) > 2 * sern).sum())]} of 14 settings differed by more than two standard errors (differences from " + M(f"{rest.min():+.0f} to {rest.max():+.0f}") + " points)")
-say(f"lowered three-knot coverage with 5 studies (by up to {-five.min():.0f} points); with 15 or 30 studies no difference exceeded two standard errors", (np.abs(rest) <= 2 * sern).all())
+chk("abstract: 15 or 30 studies, no clear difference", (np.abs(rest) <= 2 * sern).all())
+chk("abstract unequal range matches the data", u5 and u5.group(1) == f"{-five.max():.1f} to {-five.min():.1f}")
 say("with 100 replicates a loss")
 say("coverage was somewhat lower with 5 studies, with no clear difference with 15 or 30", (five < 0).all() and (np.abs(rest) <= 2 * sern).all())
 bb = r3[(r3.design == "B") & (r3.knots == 3) & r3.ok]
@@ -531,6 +567,10 @@ say("by less than 1 point", max(abs(100 * kn[(kn.method == "two_reml") & (kn.des
                                      .merge(kn[(kn.method == "two_reml") & (kn.design == d) & (kn.knots == nk) & (kn.scenario == s) & (kn.k == k) & kn.ok][["rep"]], on="rep")["cov"].mean())
                                      for d, nk in ((3, 4), (5, 4), (5, 5)) for s in SC for k in ALLK) < 1)
 
+say("a good 95% interval scores about 95%")
+say("y(x) = f(x) - f(0) + b1(x/100) + u(x) - u(0)", "y <- f(x) - f(0) + b1 * x / 100" in simR and "u - u[1]" in simR)
+say("with 15 studies and three non-reference doses")
+
 # sweep: any number left in the text that no fragment covered
 masked = list(body)
 for m in re.finditer(r"\[[\d,]+\]|(?:Tables?|Figures?) S?\d+(?: and S?\d+)?|[Ss]upplement S\d|[Ss]cenario \d|\bb[12]\b|95% (?:CIs?|confidence|intervals)|dose 0\b|below 95%|at 95%|about 88 to 95%|\^2", body):
@@ -555,7 +595,7 @@ multi = (RES / "review_checks" / "multi.txt").read_text(encoding="utf-8")
 chk("S2 REML starting values 5 of 500, 49.8->50.0, RMSE 0.302->0.312",
     "log_d3_k15 3 n 500 differ 5 | coverage multi 49.98 study 49.76 | rmse 0.3122 0.3023" in multi)
 chk("S2 weak identification 93/89/6", [round(share("quad_d3_k15", 4)), round(share("log_d5_k15", 5)), round(share("quad_d3_k15", 3))] == [93, 89, 6])
-chk("S1 states the 100-replicate deviation and history", "All tables, figures and text use replicates 1 to 100 for every setting" in sup)
+chk("S1 states the 100-replicate deviation and history", "All reported results use replicates 1 to 100" in sup)
 
 out = [f"{N} checks, {N - len(BAD)} passed, {len(BAD)} failed ({MS.name}, {SUP.name})"]
 out += ["FAIL " + b for b in BAD]
