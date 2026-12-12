@@ -1,0 +1,15 @@
+1. Greenland S, Longnecker MP. Methods for Trend Estimation from Summarized Dose-Response Data, with Applications to Meta-Analysis. American Journal of Epidemiology. 1992;135(11):1301-1309. doi:10.1093/oxfordjournals.aje.a116237. PMID: 1626547.
+2. Orsini N, Li R, Wolk A, Khudyakov P, Spiegelman D. Meta-Analysis for Linear and Nonlinear Dose-Response Relations: Examples, an Evaluation of Approximations, and Software. American Journal of Epidemiology. 2012;175(1):66-73. doi:10.1093/aje/kwr265. PMID: 22135359.
+3. Crippa A, Orsini N. Multivariate Dose-Response Meta-Analysis: The dosresmeta R Package. Journal of Statistical Software. 2016;72(Code Snippet 1). doi:10.18637/jss.v072.c01.
+4. Harrell FE Jr. Regression Modeling Strategies. 2nd ed. Cham: Springer. 2015. doi:10.1007/978-3-319-19425-7.
+5. Desquilbet L, Mariotti F. Dose-response analyses using restricted cubic spline functions in public health research. Statistics in Medicine. 2010;29(9):1037-1057. doi:10.1002/sim.3841. PMID: 20087875.
+6. Gasparrini A, Armstrong B, Kenward MG. Multivariate meta-analysis for non-linear and other multi-parameter associations. Statistics in Medicine. 2012;31(29):3821-3839. doi:10.1002/sim.5471. PMID: 22807043.
+7. Sera F, Armstrong B, Blangiardo M, Gasparrini A. An extended mixed-effects framework for meta-analysis. Statistics in Medicine. 2019;38(29):5429-5444. doi:10.1002/sim.8362. PMID: 31647135.
+8. Crippa A, Discacciati A, Bottai M, Spiegelman D, Orsini N. One-stage dose–response meta-analysis for aggregated data. Statistical Methods in Medical Research. 2019;28(5):1579-1596. doi:10.1177/0962280218773122. PMID: 29742975.
+9. Hamza T, Cipriani A, Furukawa TA, Egger M, Orsini N, Salanti G. A Bayesian dose-response meta-analysis model: A simulations study and application. Statistical Methods in Medical Research. 2021;30(5):1358-1372. doi:10.1177/0962280220982643. PMID: 33504274.
+10. Morris TP, White IR, Crowther MJ. Using simulation studies to evaluate statistical methods. Statistics in Medicine. 2019;38(11):2074-2102. doi:10.1002/sim.8086. PMID: 30652356.
+11. Jackson D, White IR, Riley RD. A matrix-based method of moments for fitting the multivariate random effects model for meta-analysis and meta-regression. Biometrical Journal. 2013;55(2):231-245. doi:10.1002/bimj.201200152. PMID: 23401213.
+12. Jackson D, Riley RD. A refined method for multivariate meta-analysis and meta-regression. Statistics in Medicine. 2014;33(4):541-554. doi:10.1002/sim.5957. PMID: 23996351. Correction: doi:10.1002/sim.6150.
+13. Röver C, Knapp G, Friede T. Hartung-Knapp-Sidik-Jonkman approach and its modification for random-effects meta-analysis with few studies. BMC Medical Research Methodology. 2015;15(1):99. doi:10.1186/s12874-015-0091-1. PMID: 26573817.
+14. Viechtbauer W. Conducting Meta-Analyses in R with the metafor Package. Journal of Statistical Software. 2010;36(3). doi:10.18637/jss.v036.i03.
+15. Royston P, Altman DG. Regression Using Fractional Polynomials of Continuous Covariates: Parsimonious Parametric Modelling. Applied Statistics. 1994;43(3):429. doi:10.2307/2986270.

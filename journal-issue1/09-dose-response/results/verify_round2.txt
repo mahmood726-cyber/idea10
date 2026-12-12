@@ -1,0 +1,25 @@
+knot_tables rows checked: 68, missing: 0
+methods: ['two_fixed', 'two_mm', 'two_reml', 'two_reml_jr', 'two_reml_jr_floor'] designs: ['3', '5']
+3 doses/3 knots scen 1 REML cov 93.1-94.2
+3 doses/3 knots scen 2 REML cov 87.8-91.5
+3 doses/3 knots scen 3 REML cov 36.4-66.4
+3 doses/3 knots scen 4 REML cov 68.9-86.0
+3 doses/3 knots scen 5 REML cov 76.9-85.1
+3 doses/3 knots scen 6 REML cov 49.4-68.7
+3 doses/3 knots scen 7 REML cov 88.3-92.2
+3 doses/4 knots scen 1 REML cov 94.0-94.5
+3 doses/4 knots scen 2 REML cov 89.1-93.3
+3 doses/4 knots scen 3 REML cov 69.3-76.3
+3 doses/4 knots scen 4 REML cov 89.0-91.4
+3 doses/4 knots scen 5 REML cov 86.9-89.9
+3 doses/4 knots scen 6 REML cov 87.2-89.7
+3 doses/4 knots scen 7 REML cov 88.0-93.3
+5 doses/5 knots scen 1 REML cov 94.2-94.8
+5 doses/5 knots scen 2 REML cov 88.6-94.1
+5 doses/5 knots scen 3 REML cov 75.4-80.7
+5 doses/5 knots scen 4 REML cov 91.2-93.3
+5 doses/5 knots scen 5 REML cov 89.1-93.2
+5 doses/5 knots scen 6 REML cov 88.2-91.0
+5 doses/5 knots scen 7 REML cov 91.3-93.7
+fixed 3 knots range 15.9-86.1 (manuscript: 15.9-86.1)
+max coverage MCSE (pts): 1.5520032979116105 (manuscript: <=1.6)
