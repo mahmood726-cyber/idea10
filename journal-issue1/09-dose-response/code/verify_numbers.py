@@ -382,8 +382,8 @@ say("Two real data sets", rc.dataset.nunique() == 2)
 # abstract results
 say(f"coverage was {min(lin):.0f} to {max(lin):.0f}% for a straight-line truth but {rng(log)}% for a logarithmic one")
 say(f"Fixed knots at doses 0, 10 and 50 gave {span('3_log', P[2])}% for the logarithmic curve", "c(0, 10, 50)" in knP)
-say(f"U-shaped and kinked curves to {rng(four)}%")
-say(f"With five knots and 30 studies, {fail5:.0f}% of data sets could not be fitted")
+say(f"With three doses per study, four knots raised coverage for the threshold, U-shaped and kinked curves to {rng(four)}%, but only to {rng(log4)}% for the logarithmic curve")
+say(f"With five knots and 30 studies, {fail5:.0f}% of data sets could not be fitted even with five doses per study")
 say(f"did so in {rng(fit4)}% of data sets with four knots and at most {max(fit5):.0f}% with five")
 say(f"were {wratio('coffee_mort', 'two_fixed').mean():.2f} and {wratio('alcohol_crc', 'two_fixed').mean():.2f} times as wide as random-effects intervals")
 u5 = re.search(r"unequal designs lowered three-knot coverage by ([\d.]+ to [\d.]+) points", body)
@@ -417,6 +417,10 @@ say("helped the threshold and kinked curves but not the U-shaped or quadratic cu
     all((KP(sc, P[1], k) > KP(sc, P[0], k)) == (sc in ("4_threshold", "6_jshape")) for sc in ("4_threshold", "6_jshape", "5_ushape", "2_quadratic") for k in (5, 15, 30)))
 say(f"at least {int(kp.n_ok.min())} of 500 were fitted in every setting")
 say("500 replicates per entry")
+chk("MCSE at most 1.1", 100 * kp.coverage_mcse.max() <= 1.1)
+say("Monte Carlo standard error at most 1.1 points")
+say(f"at least {int(kp.n_ok.min())} of 500 fitted")
+chk("no non-linear curve reaches 93 in any placement", all(KP(sc, p, k) < 93 for sc in SC if sc != "1_linear" for p in P for k in (5, 15, 30)))
 say('fixed" puts knots at doses 0, 10 and 50')
 # Table 5
 t5 = [l for l in ms.split("**Table 5.")[1].split("\n") if re.match(r"\| \d ", l)]

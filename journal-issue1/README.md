@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 09-dose-response
-- **Status:** REVISED 12 Dec after AI editorial/integrity panel (major revision; fixes applied); not re-reviewed
-- **Done:** New post hoc run: coverage depends strongly on knot position (logarithmic curve 36 to 66% with percentile knots, 72 to 77% with knots at 0, 10, 50, which lowers it for other curves). Do not quote the old logarithmic figures without that. Table 1 had the wrong U-shaped and kinked formulas; corrected. Number check 1857/1857.
-- **Open:** Re-review; independent human check (HUMAN_STEPS.md); owner facts; public archive. Per-replicate files are not included.
+- **Status:** REVISED 12 Dec; AI panel: minor revision, no blocking items
+- **Done:** Coverage depends strongly on knot position (post hoc run). Table 1 formulas for two curves were wrong and are corrected. Number check 1861/1861. The panel's last wording fixes are applied.
+- **Open:** Independent human check (HUMAN_STEPS.md); owner facts; public archive. Per-replicate files are not included.
 

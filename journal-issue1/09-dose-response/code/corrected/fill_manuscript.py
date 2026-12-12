@@ -94,16 +94,16 @@ assert lin.min().min() > 92 and all(kt[p].drop("1_linear", level=0).min() < 90 f
 minfit = int(kp.n_ok.min())
 rep["KNOT_TEXT"] = (f"Where the three knots were put changed coverage greatly (Table 5). For the linear curve it stayed between {lin.min().min():.1f} and {lin.max().max():.1f}% in all three positions. "
   f"For the logarithmic curve, fixed knots at 0, 10 and 50 raised coverage from {span('3_log', P[0])} to {span('3_log', P[2])}, still short of 95%, whereas percentiles of the non-reference doses lowered it to {span('3_log', P[1])}. "
-  f"The same fixed knots lowered coverage for the other curves, for example from {span('4_threshold', P[0])} to {span('4_threshold', P[2])} for the threshold curve. "
+  f"The same fixed knots lowered coverage for the other non-linear curves, for example from {span('4_threshold', P[0])} to {span('4_threshold', P[2])} for the threshold curve. "
   f"Percentiles of the non-reference doses helped the threshold and kinked curves but not the U-shaped or quadratic curves. With that placement, which has no knot at dose 0, a few data sets could not be fitted (at least {minfit} of 500 were fitted in every setting).")
 NAMES = {"1_linear": "1 Linear", "2_quadratic": "2 Quadratic", "3_log": "3 Logarithmic", "4_threshold": "4 Threshold", "5_ushape": "5 U-shaped", "6_jshape": "6 Kinked increasing", "7_curved_het": "7 Quadratic, curved heterogeneity"}
 T5 = ["| Scenario | " + " | ".join(f"{n}, k = {k}" for n in ("All doses", "Non-reference", "Fixed") for k in (5, 15, 30)) + " |", "|" + "---|" * 10]
 for sc, nm in NAMES.items():
     T5.append(f"| {nm} | " + " | ".join(f"{kt.loc[(sc, k), p]:.0f}" for p in P for k in (5, 15, 30)) + " |")
 rep["ABSTRACT_RESULTS"] = (f"With three knots placed at percentiles of all doses, random-effects (restricted maximum likelihood) coverage was {r1[0]:.0f} to {r1[1]:.0f}% for a straight-line truth but {r3[0]:.0f} to {r3[1]:.0f}% for a logarithmic one. "
-  f"Fixed knots at doses 0, 10 and 50 gave {span('3_log', P[2])} for the logarithmic curve but lowered coverage for other curves. "
-  f"Four knots raised coverage for the threshold, U-shaped and kinked curves to {lo4:.0f} to {hi4:.0f}%. "
-  f"With five knots and 30 studies, {fail5:.0f}% of data sets could not be fitted. "
+  f"Fixed knots at doses 0, 10 and 50 gave {span('3_log', P[2])} for the logarithmic curve but lowered coverage for the other non-linear curves. "
+  f"With three doses per study, four knots raised coverage for the threshold, U-shaped and kinked curves to {lo4:.0f} to {hi4:.0f}%, but only to {N['reml4_3doses']['3_log'][0]:.0f} to {N['reml4_3doses']['3_log'][1]:.0f}% for the logarithmic curve. "
+  f"With five knots and 30 studies, {fail5:.0f}% of data sets could not be fitted even with five doses per study. "
   f"The one-stage model agreed closely when it converged, but did so in {four.min():.0f} to {four.max():.0f}% of data sets with four knots and at most {five.max():.0f}% with five. "
   f"With 5 studies, unequal designs lowered three-knot coverage by {rep['U5_RANGE']} points; with 15 or 30 studies no clear difference was seen. "
   f"In two real data sets, intervals ignoring between-study differences were {wd('coffee_mort','two_fixed').mean():.2f} and {wd('alcohol_crc','two_fixed').mean():.2f} times as wide as random-effects intervals.")
