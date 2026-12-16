@@ -457,3 +457,13 @@ python comprehensive_analysis.py
 ---
 
 **Last Updated**: November 2024
+
+<!-- journal-issue1:start -->
+## Journal paper(s) from this project
+
+This project has journal paper work in [journal-issue1/](journal-issue1/README.md). Read it before starting new analysis or writing. Nothing is peer reviewed or accepted. Status on 16 December 2026:
+
+- `09-dose-response`: REVISED 12 Dec; AI panel: minor revision, no blocking items
+
+Portfolio target: 40 papers at PMC flagship quality.
+<!-- journal-issue1:end -->
